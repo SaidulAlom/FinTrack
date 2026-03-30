@@ -9,8 +9,78 @@
 @layer base {
   :root {
     color-scheme: light;
+    --ft-bg: #F2EBE6;
+    --ft-panel: #FFFFFF;
+    --ft-panel-soft: #F7EEE8;
+    --ft-text: #707070;
+    --ft-muted: #9C9C9C;
+    --ft-accent: #6B4231;
+    --ft-border: rgba(107, 66, 49, 0.15);
   }
   .dark {
-    color-scheme: dark;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--ft-bg);
+    color: var(--ft-text);
+  }
+
+  .bg-slate-50 {
+    background-color: var(--ft-bg) !important;
+  }
+
+  .bg-white,
+  .dark .bg-slate-900,
+  .bg-slate-950 {
+    background-color: var(--ft-panel) !important;
+  }
+
+  .bg-slate-100,
+  .dark .bg-slate-800 {
+    background-color: var(--ft-panel-soft) !important;
+  }
+
+  .text-slate-900,
+  .text-slate-700,
+  .text-slate-600,
+  .text-slate-400,
+  .text-slate-500,
+  .dark .text-slate-100 {
+    color: var(--ft-text) !important;
+  }
+
+  .text-slate-500,
+  .text-slate-400,
+  .dark .text-slate-400 {
+    color: var(--ft-muted) !important;
+  }
+
+  .border-slate-200,
+  .border-slate-100,
+  .border-slate-800,
+  .dark .border-slate-800 {
+    border-color: var(--ft-border) !important;
+  }
+
+  .hover\:bg-slate-50:hover,
+  .dark .hover\:bg-slate-800:hover {
+    background-color: var(--ft-panel-soft) !important;
+  }
+
+  .bg-emerald-100,
+  .bg-emerald-50 {
+    background-color: var(--ft-panel-soft) !important;
+  }
+
+  .text-emerald-600,
+  .text-emerald-500 {
+    color: var(--ft-accent) !important;
+  }
+
+  .border-emerald-500,
+  .bg-emerald-600 {
+    border-color: var(--ft-accent) !important;
+    background-color: var(--ft-accent) !important;
   }
 }

@@ -12,8 +12,6 @@ import {
   ChevronRight, 
   Filter, 
   Trash2, 
-  Moon, 
-  Sun,
   Menu,
   X,
   CreditCard,
@@ -154,11 +152,11 @@ const Button = ({
   type?: 'button' | 'submit';
 }) => {
   const variants = {
-    primary: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-200 dark:shadow-none",
-    secondary: "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-200 dark:shadow-none",
-    outline: "border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300",
-    danger: "bg-red-500 hover:bg-red-600 text-white shadow-red-200 dark:shadow-none",
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400"
+    primary: "bg-[#6B4231] hover:bg-[#5d392f] text-white shadow-[0_4px_14px_rgba(107,66,49,0.18)]",
+    secondary: "bg-[#707070] hover:bg-[#5d5d5d] text-white shadow-[0_4px_14px_rgba(112,112,112,0.18)]",
+    outline: "border border-[#6B4231]/25 hover:bg-[#F7EEE8] text-[#707070]",
+    danger: "bg-red-500 hover:bg-red-600 text-white shadow-red-200",
+    ghost: "hover:bg-[#F7EEE8] text-[#707070]"
   };
 
   return (
@@ -249,7 +247,6 @@ export default function App() {
     { category: 'Rent & EMI', limit: 25000 },
     { category: 'Bills & Utilities', limit: 8000 },
   ]);
-  const [isDarkMode, setIsDarkMode] = useLocalStorage('fintrack_darkmode', false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [filterCategory, setFilterCategory] = useState<Category | 'All'>('All');
   const [filterType, setFilterType] = useState<'all' | 'income' | 'expense'>('all');
@@ -336,16 +333,6 @@ export default function App() {
       setRecurringTransactions(updatedRecurring);
     }
   }, [recurringTransactions, setTransactions, setRecurringTransactions]);
-
-  // Apply dark mode
-  useEffect(() => {
-    console.log('Dark mode changed:', isDarkMode);
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [isDarkMode]);
 
   // Calculations
   const totalIncome = useMemo(() => 
@@ -965,12 +952,6 @@ export default function App() {
                 </AnimatePresence>
               </div>
 
-              <button 
-                onClick={() => setIsDarkMode(!isDarkMode)}
-                className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              >
-                {isDarkMode ? <Sun size={20} className="text-slate-600 dark:text-slate-300" /> : <Moon size={20} className="text-slate-600 dark:text-slate-300" />}
-              </button>
               <Button onClick={() => scrollToSection('add-transaction')} className="px-6">Get Started</Button>
             </div>
 
@@ -987,12 +968,6 @@ export default function App() {
                   )}
                 </button>
               </div>
-              <button 
-                onClick={() => setIsDarkMode(!isDarkMode)}
-                className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              >
-                {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
               <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 ml-2">
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -1194,8 +1169,8 @@ export default function App() {
                         ))}
                       </Pie>
                       <Tooltip 
-                        contentStyle={{ backgroundColor: isDarkMode ? '#1e293b' : '#fff', borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                        itemStyle={{ color: isDarkMode ? '#fff' : '#000' }}
+                        contentStyle={{ backgroundColor: '#fff', borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                        itemStyle={{ color: '#000' }}
                         formatter={(value: number) => formatCurrency(value)}
                       />
                       <Legend verticalAlign="bottom" height={36}/>
@@ -1230,8 +1205,8 @@ export default function App() {
                     <YAxis hide />
                     <Tooltip 
                       cursor={{ fill: 'transparent' }}
-                      contentStyle={{ backgroundColor: isDarkMode ? '#1e293b' : '#fff', borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                      itemStyle={{ color: isDarkMode ? '#fff' : '#000' }}
+                      contentStyle={{ backgroundColor: '#fff', borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                      itemStyle={{ color: '#000' }}
                       formatter={(value: number) => formatCurrency(value)}
                     />
                     <Bar dataKey="income" fill="#10b981" radius={[4, 4, 0, 0]} barSize={20} />
@@ -1955,7 +1930,7 @@ export default function App() {
                           <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? '#334155' : '#e2e8f0'} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                       <XAxis 
                         dataKey="month" 
                         axisLine={false} 
@@ -1971,12 +1946,12 @@ export default function App() {
                       />
                       <Tooltip 
                         contentStyle={{ 
-                          backgroundColor: isDarkMode ? '#1e293b' : '#fff', 
+                          backgroundColor: '#fff', 
                           borderRadius: '16px', 
                           border: 'none', 
                           boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)' 
                         }}
-                        itemStyle={{ color: isDarkMode ? '#fff' : '#000', fontWeight: 'bold' }}
+                        itemStyle={{ color: '#000', fontWeight: 'bold' }}
                         formatter={(value: number) => [formatCurrency(value), 'Expenses']}
                       />
                       <Area 
@@ -2016,7 +1991,7 @@ export default function App() {
                 <div className="h-[300px] w-full min-w-0 relative">
                   <ResponsiveContainer width="100%" height="100%" debounce={100} minWidth={0} minHeight={0}>
                     <LineChart data={comparisonData}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDarkMode ? '#334155' : '#e2e8f0'} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                       <XAxis 
                         dataKey="month" 
                         axisLine={false} 
@@ -2032,12 +2007,12 @@ export default function App() {
                       />
                       <Tooltip 
                         contentStyle={{ 
-                          backgroundColor: isDarkMode ? '#1e293b' : '#fff', 
+                          backgroundColor: '#fff', 
                           borderRadius: '16px', 
                           border: 'none', 
                           boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)' 
                         }}
-                        itemStyle={{ color: isDarkMode ? '#fff' : '#000', fontWeight: 'bold' }}
+                        itemStyle={{ color: '#000', fontWeight: 'bold' }}
                         formatter={(value: number) => [formatCurrency(value), 'Expenses']}
                       />
                       <Legend verticalAlign="top" height={36} iconType="circle" />
@@ -2047,7 +2022,7 @@ export default function App() {
                         name={`${new Date().getFullYear()}`}
                         stroke="#10b981" 
                         strokeWidth={3}
-                        dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: isDarkMode ? '#1e293b' : '#fff' }}
+                        dot={{ r: 4, fill: '#10b981', strokeWidth: 2, stroke: '#fff' }}
                         activeDot={{ r: 6, strokeWidth: 0 }}
                       />
                       <Line 
@@ -2057,7 +2032,7 @@ export default function App() {
                         stroke="#94a3b8" 
                         strokeWidth={2}
                         strokeDasharray="5 5"
-                        dot={{ r: 4, fill: '#94a3b8', strokeWidth: 2, stroke: isDarkMode ? '#1e293b' : '#fff' }}
+                        dot={{ r: 4, fill: '#94a3b8', strokeWidth: 2, stroke: '#fff' }}
                         activeDot={{ r: 6, strokeWidth: 0 }}
                       />
                     </LineChart>
